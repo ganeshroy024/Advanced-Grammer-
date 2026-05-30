@@ -1,0 +1,28 @@
+{
+  "project_type": "Flutter Android App - English Grammar in Bangla",
+  "language": "Dart",
+  "build_system": "Flutter SDK with pubspec.yaml - needs Flutter installation first",
+  "test_framework": "Flutter test (widget tests)",
+  "build_command": "cd /projects/sandbox/Advanced-Grammer- && flutter build apk --debug",
+  "test_command": "cd /projects/sandbox/Advanced-Grammer- && flutter analyze",
+  "verification_instructions": "1. Run flutter analyze to check for errors. 2. Run flutter build apk --debug to verify APK builds successfully.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "1. Install Flutter SDK. 2. Run flutter pub get. 3. Run flutter analyze. 4. Run flutter build apk --debug.",
+  "environment_constraints": "Flutter not pre-installed - must install via git clone from GitHub. OPEN_INTERNET mode allows package downloads. No physical Android device or emulator available for runtime testing - rely on static analysis and build verification.",
+  "contribution_requirements": "Empty repo - establishing new project structure. Use clean architecture, Provider for state management, google_fonts for Tiro Bangla font.",
+  "key_patterns": "Greenfield project - establishing patterns: lib/models/ for data, lib/screens/ for UI, lib/providers/ for state, lib/data/ for grammar content, lib/widgets/ for reusable components.",
+  "relevant_files": [
+    "pubspec.yaml",
+    "lib/main.dart",
+    "lib/models/chapter.dart",
+    "lib/models/topic.dart",
+    "lib/data/grammar_data.dart",
+    "lib/screens/home_screen.dart",
+    "lib/screens/chapter_screen.dart",
+    "lib/screens/topic_detail_screen.dart",
+    "lib/providers/app_provider.dart",
+    "lib/theme/app_theme.dart",
+    "lib/widgets/chapter_card.dart"
+  ],
+  "directory_structure": "lib/ - main source, lib/models/ - data models, lib/data/ - grammar content data, lib/screens/ - UI screens, lib/providers/ - state management, lib/widgets/ - reusable widgets, lib/theme/ - theming and colors, lib/utils/ - utilities"
+}

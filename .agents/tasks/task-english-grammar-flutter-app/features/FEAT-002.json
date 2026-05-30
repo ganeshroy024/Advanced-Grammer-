@@ -1,0 +1,39 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Add comprehensive English Grammar content data for all 15 chapters with detailed Bangla explanations, formulas, examples, and tips. This is the core content of the app.",
+  "status": "pending",
+  "steps": [
+    "Create lib/data/chapters/parts_of_speech.dart - Chapter 1: Parts of Speech (পদ প্রকরণ) with all 8 parts: Noun (5 types), Pronoun (8 types), Verb (types, forms), Adjective (types, degrees), Adverb (types), Preposition, Conjunction, Interjection. Each with Bangla definition, rules, 5+ examples with Bangla translation",
+    "Create lib/data/chapters/tense.dart - Chapter 2: Tense (কাল) with all 12 tenses: Present Simple/Continuous/Perfect/Perfect Continuous, Past Simple/Continuous/Perfect/Perfect Continuous, Future Simple/Continuous/Perfect/Perfect Continuous. Each with structure/formula, identification tips (চেনার উপায়), 5+ examples with Bangla translation",
+    "Create lib/data/chapters/sentence.dart - Chapter 3: Sentence (বাক্য) - Types: Assertive, Interrogative, Imperative, Exclamatory, Optative. Transformation rules between types with formulas and examples",
+    "Create lib/data/chapters/voice.dart - Chapter 4: Voice (বাচ্য) - Active to Passive conversion rules for all 12 tenses, special cases (modals, imperative, interrogative), with clear formulas and 5+ examples per tense",
+    "Create lib/data/chapters/narration.dart - Chapter 5: Narration (উক্তি) - Direct to Indirect Speech rules for: Assertive, Interrogative, Imperative, Exclamatory, Optative sentences. Tense change rules, pronoun change rules, time/place word changes with examples",
+    "Create lib/data/chapters/article.dart - Chapter 6: Article (পদাশ্রিত নির্দেশক) - Complete rules for A, An, The usage. When to use/not use articles, exceptions, special cases, with 10+ examples each",
+    "Create lib/data/chapters/preposition.dart - Chapter 7: Preposition (পদান্বয়ী অব্যয়) - All prepositions categorized (Time, Place, Direction, Agent, Instrument), Fixed Prepositions list, Appropriate Prepositions (50+ common ones) with Bangla meaning and examples",
+    "Create lib/data/chapters/right_form_of_verb.dart - Chapter 8: Right Form of Verb (ক্রিয়ার সঠিক রূপ) - Subject-Verb Agreement rules, Modal Verbs usage, Conditional verb forms, common patterns with 20+ rules and examples",
+    "Create lib/data/chapters/clause.dart - Chapter 9: Clause (উপবাক্য) - Noun Clause, Adjective/Relative Clause, Adverb Clause with identification rules, connectors, examples and Bangla explanation",
+    "Create lib/data/chapters/phrase_and_idioms.dart - Chapter 10: Phrase & Idioms (বাগধারা ও প্রবাদ) - 100+ important phrases and idioms with Bangla meaning, usage in sentences, categorized by theme",
+    "Create lib/data/chapters/conditional.dart - Chapter 11: Conditional Sentence (শর্তমূলক বাক্য) - Zero, First, Second, Third Conditional with formula, structure, usage context, 5+ examples each with Bangla",
+    "Create lib/data/chapters/subject_verb_agreement.dart - Chapter 12: Subject-Verb Agreement - 20+ rules covering: singular/plural subjects, collective nouns, indefinite pronouns, either/or, neither/nor, with/along with, each/every, etc.",
+    "Create lib/data/chapters/transformation.dart - Chapter 13: Transformation of Sentence - Affirmative to Negative, Assertive to Interrogative, Active to Passive, Positive-Comparative-Superlative degree changes, Simple-Complex-Compound conversions with rules and examples",
+    "Create lib/data/chapters/punctuation.dart - Chapter 14: Punctuation & Capitalization - All punctuation marks (Full Stop, Comma, Semicolon, Colon, Question Mark, Exclamation Mark, Quotation Marks, Apostrophe, Hyphen, Dash, Brackets, Ellipsis) with usage rules and examples. Capitalization rules.",
+    "Create lib/data/chapters/common_errors.dart - Chapter 15: Common Errors & Correction - 50+ common English errors categorized (Subject-Verb, Tense, Preposition, Article, Pronoun errors) with wrong vs correct sentences and Bangla explanation",
+    "Create lib/data/grammar_data.dart - Master data file that imports all chapter files and provides the complete list of Chapter objects with all their topics",
+    "Update lib/providers/app_provider.dart to load grammar data and provide search functionality across all content",
+    "Run flutter analyze to verify no errors in data files"
+  ],
+  "acceptance_criteria": [
+    "All 15 chapter data files exist with comprehensive content in Bangla",
+    "Each topic has: definition (সংজ্ঞা), formula (সূত্র), explanation (ব্যাখ্যা), examples with Bangla translation, tips (কৌশল)",
+    "grammar_data.dart exports a complete list of all chapters with topics",
+    "flutter analyze passes without errors",
+    "Content is accurate and well-structured for educational purposes"
+  ],
+  "verification": [
+    "Run: flutter analyze - should show no errors",
+    "Run: flutter build apk --debug - should build successfully with all content included"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

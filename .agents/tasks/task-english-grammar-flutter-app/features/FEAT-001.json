@@ -1,0 +1,42 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Install Flutter SDK and create the Flutter project scaffold with all dependencies, folder structure, theming, and navigation setup.",
+  "status": "in_progress",
+  "steps": [
+    "Install Flutter SDK by cloning the stable channel from https://github.com/flutter/flutter.git to /opt/flutter and add to PATH",
+    "Run flutter doctor to verify installation",
+    "Initialize a new Flutter project in /projects/sandbox/Advanced-Grammer- (since only .git exists, create Flutter project files here)",
+    "Set up pubspec.yaml with dependencies: provider, google_fonts, shared_preferences, flutter_staggered_animations",
+    "Create the folder structure: lib/models/, lib/data/, lib/screens/, lib/providers/, lib/widgets/, lib/theme/, lib/utils/",
+    "Create lib/theme/app_theme.dart with Material Design 3 theming, Tiro Bangla font configuration, light/dark mode themes, and gradient color schemes for each chapter",
+    "Create lib/theme/app_colors.dart with gradient definitions for each of the 15 chapters",
+    "Create lib/models/chapter.dart - Chapter model with id, title (Bangla), titleEn (English), icon, gradient colors, list of topics",
+    "Create lib/models/topic.dart - Topic model with id, title, definition (sangya), formula, explanation, examples (English + Bangla), tips, practice questions",
+    "Create lib/providers/app_provider.dart - AppProvider with ChangeNotifier for dark mode toggle, bookmarks, search, progress tracking using SharedPreferences",
+    "Create lib/main.dart with MaterialApp, Provider setup, theme configuration, and route setup",
+    "Create lib/screens/home_screen.dart - Home screen with beautiful chapter cards grid, search bar, dark mode toggle, app bar with gradient",
+    "Create lib/widgets/chapter_card.dart - Attractive gradient chapter card with icon, title, progress indicator, and animation",
+    "Create lib/screens/chapter_screen.dart - Chapter detail screen showing all topics in the chapter with expandable cards",
+    "Create lib/screens/topic_detail_screen.dart - Full topic detail view with sections for definition, formula (highlighted), explanation, examples, tips",
+    "Create lib/screens/search_screen.dart - Search screen to search across all grammar content",
+    "Create lib/screens/bookmarks_screen.dart - Bookmarked/favorite topics screen",
+    "Run flutter pub get to install all dependencies",
+    "Run flutter analyze to verify no errors"
+  ],
+  "acceptance_criteria": [
+    "Flutter project structure is complete with all folders and files",
+    "pubspec.yaml has all required dependencies including google_fonts",
+    "flutter pub get succeeds without errors",
+    "flutter analyze shows no errors (warnings acceptable)",
+    "App has proper Material Design 3 theming with Tiro Bangla font",
+    "Provider state management is set up for dark mode, bookmarks, and progress",
+    "All screens have basic structure and navigation works"
+  ],
+  "verification": [
+    "Run: flutter analyze - should show no errors",
+    "Run: flutter build apk --debug - should build successfully"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

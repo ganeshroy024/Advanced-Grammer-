@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Polish UI/UX with animations, finalize all screen interactions, ensure search/bookmarks/progress work correctly, and verify the complete APK builds successfully.",
+  "status": "pending",
+  "steps": [
+    "Update lib/screens/home_screen.dart - Add staggered animations for chapter cards appearing, add a gradient app bar, ensure search icon navigates to search screen, add drawer or bottom nav for bookmarks/settings",
+    "Update lib/widgets/chapter_card.dart - Add Hero animation for chapter icon, add progress ring showing completion percentage, add ripple effect and elevation on tap",
+    "Update lib/screens/chapter_screen.dart - Add smooth list animations for topics, add chapter gradient as app bar background, show topic count and completion status",
+    "Update lib/screens/topic_detail_screen.dart - Style formula sections with highlighted containers (colored background), add expandable sections for examples, add bookmark toggle button, add 'mark as read' functionality for progress tracking",
+    "Update lib/screens/search_screen.dart - Implement real-time search across all topics (title, content, examples), show results grouped by chapter with highlighting",
+    "Update lib/screens/bookmarks_screen.dart - Show bookmarked topics with chapter info, allow removing bookmarks with swipe, empty state with illustration",
+    "Create lib/screens/settings_screen.dart - Dark/Light mode toggle, app info, clear progress option",
+    "Ensure SharedPreferences persistence works for: dark mode preference, bookmarked topic IDs, read/completed topic IDs for progress",
+    "Add proper error handling and loading states throughout the app",
+    "Run flutter analyze to verify no errors",
+    "Run flutter build apk --debug to build the final APK"
+  ],
+  "acceptance_criteria": [
+    "App has smooth animations on home screen (staggered card appearance)",
+    "Search works across all grammar content and shows results",
+    "Bookmarks can be added/removed and persist across app restarts",
+    "Progress tracking works (mark topics as read)",
+    "Dark/Light mode toggle works and persists",
+    "flutter analyze passes without errors",
+    "flutter build apk --debug succeeds producing a valid APK file"
+  ],
+  "verification": [
+    "Run: flutter analyze - should show no errors",
+    "Run: flutter build apk --debug - should produce APK at build/app/outputs/flutter-apk/app-debug.apk"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
