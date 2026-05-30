@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../models/chapter.dart';
 import '../models/topic.dart';
 import '../providers/app_provider.dart';
 
-class TopicDetailScreen extends StatelessWidget {
+class TopicDetailScreen extends StatefulWidget {
   final Topic topic;
   final Chapter chapter;
 
@@ -15,21 +16,41 @@ class TopicDetailScreen extends StatelessWidget {
   });
 
   @override
+  State<TopicDetailScreen> createState() => _TopicDetailScreenState();
+}
+
+class _TopicDetailScreenState extends State<TopicDetailScreen> {
+  bool _practiceExpanded = false;
+
+  @override
   Widget build(BuildContext context) {
     final appProvider = Provider.of<AppProvider>(context);
-    final isBookmarked = appProvider.isBookmarked(topic.id);
+    final isBookmarked = appProvider.isBookmarked(widget.topic.id);
+    final isCompleted = appProvider.isCompleted(widget.topic.id);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          topic.title,
+          widget.topic.title,
           style: const TextStyle(fontSize: 16),
         ),
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: widget.chapter.gradientColors,
+            ),
+          ),
+        ),
+        foregroundColor: Colors.white,
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => appProvider.toggleBookmark(topic.id),
+        onPressed: () => appProvider.toggleBookmark(widget.topic.id),
+        backgroundColor: isBookmarked ? Colors.red.shade400 : null,
         child: Icon(
-          isBookmarked ? Icons.bookmark : Icons.bookmark_outline,
+          isBookmarked ? Icons.favorite : Icons.favorite_outline,
+          color: isBookmarked ? Colors.white : null,
         ),
       ),
       body: SingleChildScrollView(
@@ -37,120 +58,78 @@ class TopicDetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionCard(
-              context,
-              title: '\u09b8\u0982\u099c\u09cd\u099e\u09be (Definition)',
-              content: topic.definition,
-              icon: Icons.menu_book,
-              gradientColors: chapter.gradientColors,
-            ),
+            // Definition section
+            _buildDefinitionCard(context),
             const SizedBox(height: 16),
-            _buildFormulaCard(context, topic.formula),
+            // Formula section
+            _buildFormulaCard(context),
             const SizedBox(height: 16),
-            _buildSectionCard(
-              context,
-              title: '\u09ac\u09cd\u09af\u09be\u0996\u09cd\u09af\u09be (Explanation)',
-              content: topic.explanation,
-              icon: Icons.lightbulb_outline,
-              gradientColors: chapter.gradientColors,
-            ),
+            // Explanation section
+            _buildExplanationSection(context),
             const SizedBox(height: 16),
+            // Examples section
             _buildExamplesSection(context),
             const SizedBox(height: 16),
+            // Tips section
             _buildTipsCard(context),
-            if (topic.practiceQuestions.isNotEmpty) ...[
+            if (widget.topic.practiceQuestions.isNotEmpty) ...[
               const SizedBox(height: 16),
               _buildPracticeSection(context),
             ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSectionCard(
-    BuildContext context, {
-    required String title,
-    required String content,
-    required IconData icon,
-    required List<Color> gradientColors,
-  }) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, color: gradientColors[0], size: 20),
-                const SizedBox(width: 8),
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: gradientColors[0],
-                  ),
+            const SizedBox(height: 24),
+            // Mark as Read button
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  if (isCompleted) {
+                    appProvider.removeCompleted(widget.topic.id);
+                  } else {
+                    appProvider.markCompleted(widget.topic.id);
+                  }
+                },
+                icon: Icon(
+                  isCompleted ? Icons.check_circle : Icons.check_circle_outline,
                 ),
-              ],
+                label: Text(
+                  isCompleted ? 'Completed' : 'Mark as Read',
+                ),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  backgroundColor: isCompleted ? Colors.green : null,
+                ),
+              ),
             ),
-            const SizedBox(height: 12),
-            Text(
-              content,
-              style: const TextStyle(fontSize: 15, height: 1.6),
-            ),
+            const SizedBox(height: 80),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildFormulaCard(BuildContext context, String formula) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            chapter.gradientColors[0].withValues(alpha: 0.1),
-            chapter.gradientColors[1].withValues(alpha: 0.1),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: chapter.gradientColors[0].withValues(alpha: 0.3),
-        ),
-      ),
+  Widget _buildSectionHeader(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(
-                Icons.functions,
-                color: chapter.gradientColors[0],
-                size: 20,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                '\u09b8\u09c2\u09a4\u09cd\u09b0 (Formula)',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: chapter.gradientColors[0],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
           Text(
-            formula,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-              color: chapter.gradientColors[0],
-              height: 1.6,
+            title,
+            style: GoogleFonts.tiroBangla(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+              color: widget.chapter.gradientColors[0],
+            ),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            width: 40,
+            height: 3,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: widget.chapter.gradientColors,
+              ),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
         ],
@@ -158,44 +137,131 @@ class TopicDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildExamplesSection(BuildContext context) {
+  Widget _buildDefinitionCard(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border(
+            left: BorderSide(
+              color: widget.chapter.gradientColors[0],
+              width: 4,
+            ),
+          ),
+        ),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildSectionHeader(
+              '\u09b8\u0982\u099c\u09cd\u099e\u09be (Definition)',
+            ),
+            const SizedBox(height: 8),
+            Text(
+              widget.topic.definition,
+              style: const TextStyle(fontSize: 15, height: 1.7),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFormulaCard(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            widget.chapter.gradientColors[0].withValues(alpha: 0.12),
+            widget.chapter.gradientColors[1].withValues(alpha: 0.12),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: widget.chapter.gradientColors[0].withValues(alpha: 0.3),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildSectionHeader(
+            '\u09b8\u09c2\u09a4\u09cd\u09b0 (Formula)',
+          ),
+          const SizedBox(height: 8),
+          Text(
+            widget.topic.formula,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: widget.chapter.gradientColors[0],
+              height: 1.7,
+              fontFamily: 'monospace',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildExplanationSection(BuildContext context) {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.format_list_bulleted,
-                  color: chapter.gradientColors[0],
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '\u0989\u09a6\u09be\u09b9\u09b0\u09a3 (Examples)',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: chapter.gradientColors[0],
-                  ),
-                ),
-              ],
+            _buildSectionHeader(
+              '\u09ac\u09cd\u09af\u09be\u0996\u09cd\u09af\u09be (Explanation)',
             ),
-            const SizedBox(height: 12),
-            ...topic.examples.map((example) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Container(
-                    width: double.infinity,
+            const SizedBox(height: 8),
+            Text(
+              widget.topic.explanation,
+              style: const TextStyle(fontSize: 15, height: 1.7),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExamplesSection(BuildContext context) {
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildSectionHeader(
+              '\u0989\u09a6\u09be\u09b9\u09b0\u09a3 (Examples)',
+            ),
+            const SizedBox(height: 8),
+            ...widget.topic.examples.map(
+              (example) => Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Card(
+                  elevation: 0,
+                  color: Theme.of(context)
+                      .colorScheme
+                      .surfaceContainerHighest
+                      .withValues(alpha: 0.5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .surfaceContainerHighest
-                          .withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -203,7 +269,7 @@ class TopicDetailScreen extends StatelessWidget {
                           example.english,
                           style: const TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -211,6 +277,7 @@ class TopicDetailScreen extends StatelessWidget {
                           example.bangla,
                           style: TextStyle(
                             fontSize: 13,
+                            fontStyle: FontStyle.italic,
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurfaceVariant,
@@ -219,7 +286,9 @@ class TopicDetailScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                )),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -232,30 +301,30 @@ class TopicDetailScreen extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.amber.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.tips_and_updates, color: Colors.amber, size: 20),
-              SizedBox(width: 8),
+              const Icon(Icons.lightbulb, color: Colors.amber, size: 22),
+              const SizedBox(width: 8),
               Text(
                 '\u0995\u09cc\u09b6\u09b2 (Tips)',
-                style: TextStyle(
-                  fontSize: 16,
+                style: GoogleFonts.tiroBangla(
+                  fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Colors.amber,
+                  color: Colors.amber.shade800,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           Text(
-            topic.tips,
-            style: const TextStyle(fontSize: 14, height: 1.6),
+            widget.topic.tips,
+            style: const TextStyle(fontSize: 14, height: 1.7),
           ),
         ],
       ),
@@ -264,48 +333,77 @@ class TopicDetailScreen extends StatelessWidget {
 
   Widget _buildPracticeSection(BuildContext context) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.quiz,
-                  color: chapter.gradientColors[0],
-                  size: 20,
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '\u0985\u09ad\u09cd\u09af\u09be\u09b8 (Practice)',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: chapter.gradientColors[0],
+            InkWell(
+              onTap: () {
+                setState(() {
+                  _practiceExpanded = !_practiceExpanded;
+                });
+              },
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.help_outline,
+                    color: widget.chapter.gradientColors[0],
+                    size: 22,
                   ),
-                ),
-              ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '\u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 (Practice)',
+                      style: GoogleFonts.tiroBangla(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                        color: widget.chapter.gradientColors[0],
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    _practiceExpanded
+                        ? Icons.expand_less
+                        : Icons.expand_more,
+                    color: widget.chapter.gradientColors[0],
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            ...topic.practiceQuestions.asMap().entries.map((entry) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${entry.key + 1}. ',
-                        style: const TextStyle(fontWeight: FontWeight.w500),
+            if (_practiceExpanded) ...[
+              const SizedBox(height: 12),
+              ...widget.topic.practiceQuestions
+                  .asMap()
+                  .entries
+                  .map(
+                    (entry) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${entry.key + 1}. ',
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w500),
+                          ),
+                          Expanded(
+                            child: Text(
+                              entry.value,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                height: 1.5,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      Expanded(
-                        child: Text(
-                          entry.value,
-                          style: const TextStyle(fontSize: 14, height: 1.4),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                )),
+            ],
           ],
         ),
       ),

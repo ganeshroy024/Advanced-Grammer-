@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/grammar_data.dart';
+import '../models/chapter.dart';
 import '../models/topic.dart';
 
 class AppProvider extends ChangeNotifier {
@@ -18,25 +19,62 @@ class AppProvider extends ChangeNotifier {
   Set<String> get completedTopicIds => _completedTopicIds;
   String get searchQuery => _searchQuery;
 
+  int get totalTopics {
+    int count = 0;
+    for (final chapter in GrammarData.chapters) {
+      count += chapter.topics.length;
+    }
+    return count;
+  }
+
+  int get completedCount => _completedTopicIds.length;
+
+  double get progressPercentage {
+    final total = totalTopics;
+    if (total == 0) return 0;
+    return completedCount / total;
+  }
+
+  int chapterCompletedCount(Chapter chapter) {
+    int count = 0;
+    for (final topic in chapter.topics) {
+      if (_completedTopicIds.contains(topic.id)) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  double chapterProgress(Chapter chapter) {
+    if (chapter.topics.isEmpty) return 0;
+    return chapterCompletedCount(chapter) / chapter.topics.length;
+  }
+
   AppProvider() {
     _loadPreferences();
   }
 
   Future<void> _loadPreferences() async {
-    final prefs = await SharedPreferences.getInstance();
-    _isDarkMode = prefs.getBool(_darkModeKey) ?? false;
-    _bookmarkedTopicIds =
-        (prefs.getStringList(_bookmarksKey) ?? []).toSet();
-    _completedTopicIds =
-        (prefs.getStringList(_completedKey) ?? []).toSet();
-    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _isDarkMode = prefs.getBool(_darkModeKey) ?? false;
+      _bookmarkedTopicIds =
+          (prefs.getStringList(_bookmarksKey) ?? []).toSet();
+      _completedTopicIds =
+          (prefs.getStringList(_completedKey) ?? []).toSet();
+      notifyListeners();
+    } catch (_) {
+      // Gracefully handle SharedPreferences failure
+    }
   }
 
   Future<void> toggleDarkMode() async {
     _isDarkMode = !_isDarkMode;
     notifyListeners();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_darkModeKey, _isDarkMode);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_darkModeKey, _isDarkMode);
+    } catch (_) {}
   }
 
   Future<void> toggleBookmark(String topicId) async {
@@ -46,22 +84,57 @@ class AppProvider extends ChangeNotifier {
       _bookmarkedTopicIds.add(topicId);
     }
     notifyListeners();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_bookmarksKey, _bookmarkedTopicIds.toList());
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_bookmarksKey, _bookmarkedTopicIds.toList());
+    } catch (_) {}
   }
 
   Future<void> markCompleted(String topicId) async {
     _completedTopicIds.add(topicId);
     notifyListeners();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_completedKey, _completedTopicIds.toList());
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_completedKey, _completedTopicIds.toList());
+    } catch (_) {}
   }
 
   Future<void> removeCompleted(String topicId) async {
     _completedTopicIds.remove(topicId);
     notifyListeners();
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_completedKey, _completedTopicIds.toList());
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_completedKey, _completedTopicIds.toList());
+    } catch (_) {}
+  }
+
+  Future<void> markChapterCompleted(Chapter chapter) async {
+    for (final topic in chapter.topics) {
+      _completedTopicIds.add(topic.id);
+    }
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_completedKey, _completedTopicIds.toList());
+    } catch (_) {}
+  }
+
+  Future<void> clearAllProgress() async {
+    _completedTopicIds = {};
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_completedKey, []);
+    } catch (_) {}
+  }
+
+  Future<void> clearAllBookmarks() async {
+    _bookmarkedTopicIds = {};
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_bookmarksKey, []);
+    } catch (_) {}
   }
 
   bool isBookmarked(String topicId) => _bookmarkedTopicIds.contains(topicId);

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../data/grammar_data.dart';
 import '../models/chapter.dart';
@@ -12,7 +13,14 @@ class BookmarksScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appProvider = Provider.of<AppProvider>(context);
-    final bookmarkedTopics = _getBookmarkedTopics(appProvider.bookmarkedTopicIds);
+    final bookmarkedTopics =
+        _getBookmarkedTopics(appProvider.bookmarkedTopicIds);
+
+    // Group by chapter
+    final grouped = <Chapter, List<_BookmarkItem>>{};
+    for (final item in bookmarkedTopics) {
+      grouped.putIfAbsent(item.chapter, () => []).add(item);
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -25,16 +33,16 @@ class BookmarksScreen extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.bookmark_outline,
-                    size: 64,
+                    size: 80,
                     color: Theme.of(context)
                         .colorScheme
                         .onSurface
-                        .withValues(alpha: 0.3),
+                        .withValues(alpha: 0.2),
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'No bookmarks yet',
-                    style: TextStyle(
+                    '\u098f\u0996\u09a8\u09cb \u0995\u09cb\u09a8\u09cb \u09ac\u09c1\u0995\u09ae\u09be\u09b0\u09cd\u0995 \u09a8\u09c7\u0987',
+                    style: GoogleFonts.tiroBangla(
                       fontSize: 18,
                       color: Theme.of(context)
                           .colorScheme
@@ -44,7 +52,7 @@ class BookmarksScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Tap the bookmark icon on any topic to save it here',
+                    'Tap the heart icon on any topic to save it here',
                     style: TextStyle(
                       fontSize: 14,
                       color: Theme.of(context)
@@ -58,54 +66,121 @@ class BookmarksScreen extends StatelessWidget {
             )
           : ListView.builder(
               padding: const EdgeInsets.all(12),
-              itemCount: bookmarkedTopics.length,
+              itemCount: grouped.length,
               itemBuilder: (context, index) {
-                final item = bookmarkedTopics[index];
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(12),
-                    leading: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: item.chapter.gradientColors,
-                        ),
-                        borderRadius: BorderRadius.circular(8),
+                final chapter = grouped.keys.elementAt(index);
+                final items = grouped[chapter]!;
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: 4,
                       ),
-                      child: Center(
-                        child: Text(
-                          item.chapter.icon,
-                          style: const TextStyle(fontSize: 18),
-                        ),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: chapter.gradientColors,
+                              ),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              chapter.icon,
+                              style: const TextStyle(fontSize: 14),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            chapter.titleEn,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color:
+                                  Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    title: Text(
-                      item.topic.title,
-                      style: const TextStyle(fontWeight: FontWeight.w500),
-                    ),
-                    subtitle: Text(
-                      item.chapter.titleEn,
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.bookmark, color: Colors.amber),
-                      onPressed: () =>
-                          appProvider.toggleBookmark(item.topic.id),
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => TopicDetailScreen(
-                            topic: item.topic,
-                            chapter: item.chapter,
+                    ...items.map(
+                      (item) => Dismissible(
+                        key: Key(item.topic.id),
+                        direction: DismissDirection.endToStart,
+                        onDismissed: (_) {
+                          appProvider.toggleBookmark(item.topic.id);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Removed "${item.topic.title}" from bookmarks',
+                              ),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                        background: Container(
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.only(right: 20),
+                          margin: const EdgeInsets.only(bottom: 8),
+                          decoration: BoxDecoration(
+                            color: Colors.red.shade400,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: const Icon(
+                            Icons.delete,
+                            color: Colors.white,
                           ),
                         ),
-                      );
-                    },
-                  ),
+                        child: Card(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          child: ListTile(
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 4,
+                            ),
+                            title: Text(
+                              item.topic.title,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                              ),
+                            ),
+                            subtitle: Text(
+                              item.chapter.title,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.chevron_right,
+                              size: 20,
+                            ),
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => TopicDetailScreen(
+                                    topic: item.topic,
+                                    chapter: item.chapter,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),
