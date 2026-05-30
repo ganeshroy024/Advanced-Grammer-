@@ -33,17 +33,22 @@ class ChapterScreen extends StatelessWidget {
                   fontSize: 16,
                 ),
               ),
-              background: Hero(
-                tag: 'chapter_${chapter.id}',
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: chapter.gradientColors,
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Hero(
+                    tag: 'chapter_${chapter.id}',
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: chapter.gradientColors,
+                        ),
+                      ),
                     ),
                   ),
-                  child: SafeArea(
+                  SafeArea(
                     child: Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -73,7 +78,7 @@ class ChapterScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
+                ],
               ),
             ),
             backgroundColor: chapter.gradientColors[0],

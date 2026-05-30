@@ -191,9 +191,11 @@ class SettingsScreen extends StatelessWidget {
             onPressed: () {
               appProvider.clearAllProgress();
               Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Progress cleared')),
-              );
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Progress cleared')),
+                );
+              }
             },
             style: FilledButton.styleFrom(
               backgroundColor: Colors.orange.shade700,
@@ -225,9 +227,11 @@ class SettingsScreen extends StatelessWidget {
             onPressed: () {
               appProvider.clearAllBookmarks();
               Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Bookmarks cleared')),
-              );
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Bookmarks cleared')),
+                );
+              }
             },
             style: FilledButton.styleFrom(
               backgroundColor: Colors.red.shade600,

@@ -16,37 +16,43 @@ class ChapterCard extends StatelessWidget {
     final completedCount = appProvider.chapterCompletedCount(chapter);
     final totalCount = chapter.topics.length;
 
-    return Hero(
-      tag: 'chapter_${chapter.id}',
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ChapterScreen(chapter: chapter),
-              ),
-            );
-          },
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: chapter.gradientColors,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: chapter.gradientColors[0].withValues(alpha: 0.3),
-                  blurRadius: 8,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ChapterScreen(chapter: chapter),
             ),
-            child: Padding(
+          );
+        },
+        borderRadius: BorderRadius.circular(16),
+        child: Stack(
+          children: [
+            // Hero wraps only the gradient container
+            Hero(
+              tag: 'chapter_${chapter.id}',
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: chapter.gradientColors,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: chapter.gradientColors[0].withValues(alpha: 0.3),
+                      blurRadius: 8,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // Content overlaid on top of the gradient
+            Padding(
               padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +147,7 @@ class ChapterCard extends StatelessWidget {
                 ],
               ),
             ),
-          ),
+          ],
         ),
       ),
     );
