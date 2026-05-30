@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Add comprehensive English Grammar content data for all 15 chapters with detailed Bangla explanations, formulas, examples, and tips. This is the core content of the app.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create lib/data/chapters/parts_of_speech.dart - Chapter 1: Parts of Speech (পদ প্রকরণ) with all 8 parts: Noun (5 types), Pronoun (8 types), Verb (types, forms), Adjective (types, degrees), Adverb (types), Preposition, Conjunction, Interjection. Each with Bangla definition, rules, 5+ examples with Bangla translation",
     "Create lib/data/chapters/tense.dart - Chapter 2: Tense (কাল) with all 12 tenses: Present Simple/Continuous/Perfect/Perfect Continuous, Past Simple/Continuous/Perfect/Perfect Continuous, Future Simple/Continuous/Perfect/Perfect Continuous. Each with structure/formula, identification tips (চেনার উপায়), 5+ examples with Bangla translation",

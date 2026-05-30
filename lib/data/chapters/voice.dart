@@ -1,0 +1,115 @@
+import '../../models/topic.dart';
+
+final List<Topic> voiceTopics = [
+  const Topic(
+    id: 'ch4_voice_intro',
+    title: 'Voice পরিচিতি ও মূল নিয়ম',
+    definition: 'Subject নিজে কাজ করলে Active Voice এবং Subject-এর উপর কাজ সম্পাদিত হলে Passive Voice হয়।',
+    formula: 'Active Voice: Subject + Verb + Object\nPassive Voice: Object + Auxiliary Verb + Past Participle (V3) + by + Subject\n\nPronoun পরিবর্তন:\nI → me, We → us, You → you\nHe → him, She → her, They → them\nIt → it',
+    explanation: 'Voice পরিবর্তনের মূল নিয়ম:\n1. Active-এর Object, Passive-এর Subject হয়।\n2. Active-এর Subject, Passive-এ by-এর পর Object হয়।\n3. মূল verb-এর Past Participle (V3) ব্যবহার হয়।\n4. Tense অনুযায়ী auxiliary verb (be) বসে।\n5. by + agent (কর্তা) বসে (অপ্রয়োজনে বাদ দেওয়া যায়)।\n\nযেসব verb-এর Object নেই (Intransitive) তাদের Passive হয় না।\nকিছু ক্ষেত্রে by বাদ দেওয়া হয় যখন agent অজানা বা গুরুত্বহীন।',
+    examples: [
+      ExampleItem(english: 'Active: He writes a letter.\nPassive: A letter is written by him.', bangla: 'সে একটি চিঠি লেখে।\nতার দ্বারা একটি চিঠি লেখা হয়।'),
+      ExampleItem(english: 'Active: They are building a house.\nPassive: A house is being built by them.', bangla: 'তারা একটি বাড়ি তৈরি করছে।\nতাদের দ্বারা একটি বাড়ি তৈরি করা হচ্ছে।'),
+      ExampleItem(english: 'Active: She has finished the work.\nPassive: The work has been finished by her.', bangla: 'সে কাজটি শেষ করেছে।\nকাজটি তার দ্বারা শেষ করা হয়েছে।'),
+      ExampleItem(english: 'Active: Someone stole my bag.\nPassive: My bag was stolen.', bangla: 'কেউ আমার ব্যাগ চুরি করেছে।\nআমার ব্যাগ চুরি হয়েছে। (by someone বাদ)'),
+    ],
+    tips: 'মনে রাখার কৌশল:\n• Active-এর Object-ই Passive-এর Subject।\n• Verb সবসময় V3 (Past Participle) হবে।\n• Tense বোঝার জন্য Auxiliary verb দেখুন।\n• by + agent অপ্রয়োজনে বাদ দেওয়া যায় (someone, people, they - যখন agent অজানা)।',
+    practiceQuestions: [
+      'Change to Passive: They play football. She is reading a book.',
+      'Change to Active: The letter was written by him. English is spoken here.',
+      'Why can\'t we change to passive? He sleeps. She laughed.',
+    ],
+  ),
+  const Topic(
+    id: 'ch4_voice_present',
+    title: 'Present Tense-এর Voice Change',
+    definition: 'Present Tense-এর তিনটি form-এ (Simple, Continuous, Perfect) Voice পরিবর্তনের নিয়ম।',
+    formula: 'Present Indefinite:\nActive: Sub + V1/V5 + Obj\nPassive: Obj + am/is/are + V3 + by + Sub\n\nPresent Continuous:\nActive: Sub + am/is/are + V-ing + Obj\nPassive: Obj + am/is/are + being + V3 + by + Sub\n\nPresent Perfect:\nActive: Sub + have/has + V3 + Obj\nPassive: Obj + have/has + been + V3 + by + Sub',
+    explanation: 'Present Indefinite Voice Change:\n• He writes a letter. → A letter is written by him.\n• They do not help me. → I am not helped by them.\n• Does she sing a song? → Is a song sung by her?\n\nPresent Continuous Voice Change:\n• She is reading a book. → A book is being read by her.\n• They are not making noise. → Noise is not being made by them.\n\nPresent Perfect Voice Change:\n• I have done the work. → The work has been done by me.\n• Has he written the letter? → Has the letter been written by him?',
+    examples: [
+      ExampleItem(english: 'Active: She teaches us English.\nPassive: We are taught English by her.', bangla: 'সে আমাদের ইংরেজি পড়ায়।\nআমরা তার দ্বারা ইংরেজি শেখানো হই।'),
+      ExampleItem(english: 'Active: They are building a bridge.\nPassive: A bridge is being built by them.', bangla: 'তারা একটি সেতু তৈরি করছে।\nতাদের দ্বারা একটি সেতু তৈরি করা হচ্ছে।'),
+      ExampleItem(english: 'Active: He has written a novel.\nPassive: A novel has been written by him.', bangla: 'সে একটি উপন্যাস লিখেছে।\nতার দ্বারা একটি উপন্যাস লেখা হয়েছে।'),
+    ],
+    tips: 'সূত্র মনে রাখুন:\n• Simple: am/is/are + V3\n• Continuous: am/is/are + being + V3\n• Perfect: have/has + been + V3\n\nPresent Perfect Continuous-এর Passive Voice সাধারণত ব্যবহৃত হয় না।',
+    practiceQuestions: [
+      'Change to Passive: He reads the newspaper. She is cooking food. They have completed the task.',
+      'Change to Active: The door is opened by her. A song is being sung. The work has been done.',
+      'Make Passive (negative): They do not know me. He is not helping them.',
+    ],
+  ),
+  const Topic(
+    id: 'ch4_voice_past',
+    title: 'Past Tense-এর Voice Change',
+    definition: 'Past Tense-এর তিনটি form-এ Voice পরিবর্তনের নিয়ম।',
+    formula: 'Past Indefinite:\nActive: Sub + V2 + Obj\nPassive: Obj + was/were + V3 + by + Sub\n\nPast Continuous:\nActive: Sub + was/were + V-ing + Obj\nPassive: Obj + was/were + being + V3 + by + Sub\n\nPast Perfect:\nActive: Sub + had + V3 + Obj\nPassive: Obj + had + been + V3 + by + Sub',
+    explanation: 'Past Indefinite Voice Change:\n• He wrote a letter. → A letter was written by him.\n• Did they help you? → Were you helped by them?\n\nPast Continuous Voice Change:\n• She was reading a book. → A book was being read by her.\n• They were not watching TV. → TV was not being watched by them.\n\nPast Perfect Voice Change:\n• I had finished the work. → The work had been finished by me.\n• Had she written the letter? → Had the letter been written by her?',
+    examples: [
+      ExampleItem(english: 'Active: He wrote a poem.\nPassive: A poem was written by him.', bangla: 'সে একটি কবিতা লিখেছিল।\nতার দ্বারা একটি কবিতা লেখা হয়েছিল।'),
+      ExampleItem(english: 'Active: They were watching the movie.\nPassive: The movie was being watched by them.', bangla: 'তারা সিনেমা দেখছিল।\nতাদের দ্বারা সিনেমা দেখা হচ্ছিল।'),
+      ExampleItem(english: 'Active: She had cooked the food.\nPassive: The food had been cooked by her.', bangla: 'সে খাবার রান্না করেছিল।\nতার দ্বারা খাবার রান্না করা হয়েছিল।'),
+    ],
+    tips: 'সূত্র মনে রাখুন:\n• Simple: was/were + V3\n• Continuous: was/were + being + V3\n• Perfect: had + been + V3\n\nPast Perfect Continuous-এর Passive সাধারণত ব্যবহৃত হয় না।',
+    practiceQuestions: [
+      'Change to Passive: Columbus discovered America. She was writing a letter. They had eaten the food.',
+      'Change to Active: The thief was caught by the police. The bridge was being repaired.',
+      'Make Passive: Who wrote this book? (By whom was this book written?)',
+    ],
+  ),
+  const Topic(
+    id: 'ch4_voice_future',
+    title: 'Future Tense-এর Voice Change',
+    definition: 'Future Tense-এ Voice পরিবর্তনের নিয়ম।',
+    formula: 'Future Indefinite:\nActive: Sub + shall/will + V1 + Obj\nPassive: Obj + shall/will + be + V3 + by + Sub\n\nFuture Perfect:\nActive: Sub + shall/will + have + V3 + Obj\nPassive: Obj + shall/will + have + been + V3 + by + Sub',
+    explanation: 'Future Indefinite Voice Change:\n• I will write a letter. → A letter will be written by me.\n• She will not help us. → We will not be helped by her.\n• Will they invite you? → Will you be invited by them?\n\nFuture Perfect Voice Change:\n• He will have finished the work. → The work will have been finished by him.\n• They will have built the house. → The house will have been built by them.\n\nFuture Continuous-এর Passive Voice সাধারণত ব্যবহৃত হয় না।',
+    examples: [
+      ExampleItem(english: 'Active: I will buy a car.\nPassive: A car will be bought by me.', bangla: 'আমি একটি গাড়ি কিনব।\nআমার দ্বারা একটি গাড়ি কেনা হবে।'),
+      ExampleItem(english: 'Active: They will have completed the project.\nPassive: The project will have been completed by them.', bangla: 'তারা প্রকল্পটি সম্পন্ন করে ফেলবে।\nপ্রকল্পটি তাদের দ্বারা সম্পন্ন করা হয়ে যাবে।'),
+      ExampleItem(english: 'Active: She will send the email.\nPassive: The email will be sent by her.', bangla: 'সে ইমেইল পাঠাবে।\nতার দ্বারা ইমেইল পাঠানো হবে।'),
+    ],
+    tips: 'সূত্র:\n• Future Simple: will + be + V3\n• Future Perfect: will + have + been + V3\n\ngoing to-এর Passive: am/is/are + going to + be + V3\n(He is going to paint the wall. → The wall is going to be painted by him.)',
+    practiceQuestions: [
+      'Change to Passive: She will write a story. They will have done the work by then.',
+      'Change to Active: The match will be played tomorrow. A new school will be built.',
+      'Make Passive: Who will bell the cat?',
+    ],
+  ),
+  const Topic(
+    id: 'ch4_voice_modal',
+    title: 'Modal Verbs-এর Voice Change',
+    definition: 'can, could, may, might, should, must, ought to, need ইত্যাদি Modal Verb-এর Voice পরিবর্তনের নিয়ম।',
+    formula: 'Active: Subject + Modal + V1 + Object\nPassive: Object + Modal + be + V3 + by + Subject\n\nModals: can, could, may, might, shall, should, will, would, must, ought to, need, have to',
+    explanation: 'Modal Verb-এর Voice Change সবচেয়ে সহজ:\nশুধু Modal-এর পর be + V3 বসে।\n\n• He can do it. → It can be done by him.\n• You should help the poor. → The poor should be helped by you.\n• They must finish it. → It must be finished by them.\n• She may buy a car. → A car may be bought by her.\n• We ought to obey our parents. → Our parents ought to be obeyed by us.\n• You have to do it. → It has to be done by you.',
+    examples: [
+      ExampleItem(english: 'Active: You can solve this problem.\nPassive: This problem can be solved by you.', bangla: 'তুমি এই সমস্যা সমাধান করতে পারো।\nএই সমস্যা তোমার দ্বারা সমাধান করা যেতে পারে।'),
+      ExampleItem(english: 'Active: We should respect our elders.\nPassive: Our elders should be respected by us.', bangla: 'আমাদের বড়দের সম্মান করা উচিত।\nবড়দের আমাদের দ্বারা সম্মানিত হওয়া উচিত।'),
+      ExampleItem(english: 'Active: They must complete the work.\nPassive: The work must be completed by them.', bangla: 'তাদের অবশ্যই কাজটি শেষ করতে হবে।\nকাজটি অবশ্যই তাদের দ্বারা শেষ করতে হবে।'),
+      ExampleItem(english: 'Active: You may use my pen.\nPassive: My pen may be used by you.', bangla: 'তুমি আমার কলম ব্যবহার করতে পারো।\nআমার কলম তোমার দ্বারা ব্যবহৃত হতে পারে।'),
+    ],
+    tips: 'Modal-এর Passive সূত্র: Modal + be + V3\n\nসব Modal-এর জন্য একই নিয়ম - শুধু be + V3 যোগ করুন।\nhave to → has/have to be + V3\nused to → used to be + V3',
+    practiceQuestions: [
+      'Change to Passive: She can sing a song. You must obey the rules. He may help you.',
+      'Change to Active: The door should be closed. English must be learned.',
+      'Fill in: The work ___ (can/do) by him. The poor ___ (should/help).',
+    ],
+  ),
+  const Topic(
+    id: 'ch4_voice_special',
+    title: 'Voice-এর বিশেষ ক্ষেত্র',
+    definition: 'Imperative, Interrogative, Complex sentence ও Double Object-এর Voice Change-এর বিশেষ নিয়ম।',
+    formula: 'Imperative Sentence:\nActive: V1 + Object (Open the door.)\nPassive: Let + Object + be + V3 (Let the door be opened.)\n\nDo not + V1 → Let + Object + not + be + V3\n\nDouble Object:\nActive: Sub + V + Indirect Obj + Direct Obj\nPassive: যেকোনো Object কে Subject করা যায়।\nHe gave me a book. → I was given a book. / A book was given to me.',
+    explanation: 'বিশেষ Voice Change:\n\n1. Imperative Sentence:\n• Open the door. → Let the door be opened.\n• Do not touch it. → Let it not be touched.\n• Please help me. → You are requested to help me.\n\n2. Interrogative Sentence:\n• Who wrote it? → By whom was it written?\n• What do you want? → What is wanted by you?\n• WH-word Passive-এও প্রথমে থাকে।\n\n3. Double Object:\n• He teaches us English. → We are taught English by him. / English is taught to us by him.\n\n4. Quasi-Passive (মধ্যবর্তী):\n• The book reads well. (Active form, Passive meaning)\n• Rice sells cheap. (Active form but passive sense)',
+    examples: [
+      ExampleItem(english: 'Active: Open the window.\nPassive: Let the window be opened.', bangla: 'জানালা খোলো।\nজানালা খোলা হোক।'),
+      ExampleItem(english: 'Active: He gave me a pen.\nPassive: I was given a pen by him.', bangla: 'সে আমাকে একটি কলম দিল।\nআমাকে তার দ্বারা একটি কলম দেওয়া হলো।'),
+      ExampleItem(english: 'Active: Who broke the glass?\nPassive: By whom was the glass broken?', bangla: 'কে গ্লাসটি ভেঙেছে?\nগ্লাসটি কার দ্বারা ভাঙা হয়েছে?'),
+      ExampleItem(english: 'Active: People say he is honest.\nPassive: It is said that he is honest. / He is said to be honest.', bangla: 'লোকে বলে সে সৎ।\nবলা হয় যে সে সৎ।'),
+    ],
+    tips: 'বিশেষ ক্ষেত্র মনে রাখুন:\n• Imperative: Let + Obj + be + V3\n• Request: You are requested to + V1\n• Advice: You are advised to + V1\n• People say/think/believe: It is said/thought/believed that...\n• Someone/People/They (agent অজানা): by বাদ দিন।',
+    practiceQuestions: [
+      'Change to Passive: Please help the poor. Who did this? They made him captain.',
+      'Change voice: He was seen to go. (Active?) Let the work be done. (Active?)',
+      'Passive with double object: Mother bought me a dress. (Both ways)',
+    ],
+  ),
+];
