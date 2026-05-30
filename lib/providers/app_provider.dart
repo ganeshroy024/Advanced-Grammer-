@@ -8,14 +8,17 @@ class AppProvider extends ChangeNotifier {
   bool _isDarkMode = false;
   Set<String> _bookmarkedTopicIds = {};
   Set<String> _completedTopicIds = {};
+  double _fontSizeScale = 1.0;
 
   static const _darkModeKey = 'isDarkMode';
   static const _bookmarksKey = 'bookmarkedTopicIds';
   static const _completedKey = 'completedTopicIds';
+  static const _fontSizeScaleKey = 'fontSizeScale';
 
   bool get isDarkMode => _isDarkMode;
   Set<String> get bookmarkedTopicIds => _bookmarkedTopicIds;
   Set<String> get completedTopicIds => _completedTopicIds;
+  double get fontSizeScale => _fontSizeScale;
 
   int get totalTopics {
     int count = 0;
@@ -78,6 +81,7 @@ class AppProvider extends ChangeNotifier {
           (prefs.getStringList(_bookmarksKey) ?? []).toSet();
       _completedTopicIds =
           (prefs.getStringList(_completedKey) ?? []).toSet();
+      _fontSizeScale = prefs.getDouble(_fontSizeScaleKey) ?? 1.0;
       notifyListeners();
     } catch (e) {
       debugPrint('SharedPreferences read failed: $e');
@@ -134,4 +138,35 @@ class AppProvider extends ChangeNotifier {
 
   bool isBookmarked(String topicId) => _bookmarkedTopicIds.contains(topicId);
   bool isCompleted(String topicId) => _completedTopicIds.contains(topicId);
+
+  Future<void> increaseFontSize() async {
+    if (_fontSizeScale < 1.4) {
+      _fontSizeScale = (_fontSizeScale + 0.1).clamp(0.8, 1.4);
+      notifyListeners();
+      await _saveDouble(_fontSizeScaleKey, _fontSizeScale);
+    }
+  }
+
+  Future<void> decreaseFontSize() async {
+    if (_fontSizeScale > 0.8) {
+      _fontSizeScale = (_fontSizeScale - 0.1).clamp(0.8, 1.4);
+      notifyListeners();
+      await _saveDouble(_fontSizeScaleKey, _fontSizeScale);
+    }
+  }
+
+  Future<void> resetFontSize() async {
+    _fontSizeScale = 1.0;
+    notifyListeners();
+    await _saveDouble(_fontSizeScaleKey, _fontSizeScale);
+  }
+
+  Future<void> _saveDouble(String key, double value) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setDouble(key, value);
+    } catch (e) {
+      debugPrint('SharedPreferences write failed for key "$key": $e');
+    }
+  }
 }

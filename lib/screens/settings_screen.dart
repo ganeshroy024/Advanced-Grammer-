@@ -37,6 +37,74 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
+          // Font Size section
+          _buildSectionTitle(context, 'Font Size'),
+          Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Scale: ${appProvider.fontSizeScale.toStringAsFixed(1)}x',
+                        style: GoogleFonts.tiroBangla(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => appProvider.resetFontSize(),
+                        child: const Text('Reset'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.remove_circle_outline),
+                        onPressed: () => appProvider.decreaseFontSize(),
+                      ),
+                      Expanded(
+                        child: Slider(
+                          value: appProvider.fontSizeScale,
+                          min: 0.8,
+                          max: 1.4,
+                          divisions: 6,
+                          label: '${appProvider.fontSizeScale.toStringAsFixed(1)}x',
+                          onChanged: (value) {
+                            // Use increase/decrease to snap to nearest 0.1
+                            if (value > appProvider.fontSizeScale) {
+                              appProvider.increaseFontSize();
+                            } else if (value < appProvider.fontSizeScale) {
+                              appProvider.decreaseFontSize();
+                            }
+                          },
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.add_circle_outline),
+                        onPressed: () => appProvider.increaseFontSize(),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    'Adjust text size for content sections',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
           // Data section
           _buildSectionTitle(context, 'Data Management'),
           Card(

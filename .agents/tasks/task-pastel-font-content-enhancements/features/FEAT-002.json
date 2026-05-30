@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Significantly expand content in Chapter 1 (Parts of Speech), Chapter 3 (Sentence), and Chapter 6 (Article) with additional detailed information, more rules, more examples, and more thorough explanations.",
+  "status": "pending",
+  "steps": [
+    "1. In lib/data/chapters/parts_of_speech.dart, expand each existing topic (Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection) with: more detailed explanations (at least 50% more content in the explanation field), additional examples (add 2-3 more ExampleItem per topic), expanded tips section, and more practice questions (add 2-3 more per topic). Also consider adding more subtypes and edge cases to the formula fields.",
+    "2. In lib/data/chapters/sentence.dart, expand each existing topic (Assertive, Interrogative, Imperative, Exclamatory, Optative) with: more detailed explanations covering transformation rules between sentence types, more examples (add 3-4 more ExampleItem per topic), expanded conversion formulas, additional practice questions focusing on transformation between types. Also add a new Topic for 'Simple, Compound and Complex Sentence' covering clause structure, independent/dependent clauses, and conversion between these types.",
+    "3. In lib/data/chapters/article.dart, expand each existing topic (Indefinite Article, Definite Article, Omission of Article, Special Article Usage) with: more detailed rules and exceptions in the explanation field, more examples (add 3-4 more ExampleItem per topic), more practice questions. Also add a new Topic for 'Article in Competitive Exams' covering commonly tested article rules, tricky cases, and exam-focused practice questions with answer explanations.",
+    "4. Verify that all new Topic entries have valid id fields (unique, following the pattern ch1_xxx, ch3_xxx, ch6_xxx), and that the content is educational, grammatically accurate, and follows the existing Bangla explanation style."
+  ],
+  "acceptance_criteria": [
+    "parts_of_speech.dart has significantly expanded content in all 8 topics with more examples, explanations, and practice questions",
+    "sentence.dart has expanded content in all 5 existing topics plus a new 'Simple, Compound and Complex Sentence' topic",
+    "article.dart has expanded content in all 4 existing topics plus a new 'Article in Competitive Exams' topic",
+    "All new content follows the existing Topic model structure with proper id, title, definition, formula, explanation, examples, tips, and practiceQuestions",
+    "flutter analyze passes with no issues",
+    "flutter build apk --debug succeeds"
+  ],
+  "verification": [
+    "export PATH=/opt/flutter/bin:$PATH && flutter analyze",
+    "export PATH=/opt/flutter/bin:$PATH && flutter build apk --debug"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

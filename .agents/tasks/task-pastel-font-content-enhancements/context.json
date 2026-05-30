@@ -1,0 +1,30 @@
+{
+  "project_type": "Flutter Android app - English Grammar learning in Bangla",
+  "language": "Dart",
+  "build_system": "Flutter SDK at /opt/flutter/bin/flutter, Gradle for Android",
+  "test_framework": "flutter_test (no custom tests written yet)",
+  "build_command": "export PATH=/opt/flutter/bin:$PATH && flutter build apk --debug",
+  "test_command": "export PATH=/opt/flutter/bin:$PATH && flutter analyze",
+  "verification_instructions": "Run flutter analyze to check for issues. Run flutter build apk --debug to verify the build compiles successfully.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "export PATH=/opt/flutter/bin:$PATH && flutter pub get",
+  "environment_constraints": "OPEN_INTERNET network. Flutter SDK at /opt/flutter/bin. No emulator or device for runtime testing. Running as root (flutter shows warning but works). Use --debug for APK build.",
+  "contribution_requirements": "No CONTRIBUTING.md. Follow existing code patterns with Provider state management, GoogleFonts.tiroBangla(), Material Design 3.",
+  "key_patterns": "Provider for state management. GoogleFonts.tiroBangla() for Bangla text. SharedPreferences for persistence. AppColors for chapter gradient colors. Topic model with definition/formula/explanation/examples/tips/practiceQuestions fields. Screens in lib/screens/, data in lib/data/chapters/, models in lib/models/, theme in lib/theme/, providers in lib/providers/.",
+  "relevant_files": [
+    "lib/screens/chapter_screen.dart",
+    "lib/screens/topic_detail_screen.dart",
+    "lib/screens/settings_screen.dart",
+    "lib/screens/home_screen.dart",
+    "lib/providers/app_provider.dart",
+    "lib/theme/app_theme.dart",
+    "lib/theme/app_colors.dart",
+    "lib/data/chapters/parts_of_speech.dart",
+    "lib/data/chapters/sentence.dart",
+    "lib/data/chapters/article.dart",
+    "lib/main.dart",
+    "android/app/build.gradle.kts",
+    "pubspec.yaml"
+  ],
+  "directory_structure": "lib/ - main source. lib/screens/ - UI screens. lib/providers/ - state management. lib/theme/ - theming. lib/data/ - grammar content data. lib/data/chapters/ - individual chapter data files. lib/models/ - data models. lib/widgets/ - reusable widgets. android/ - Android-specific config."
+}

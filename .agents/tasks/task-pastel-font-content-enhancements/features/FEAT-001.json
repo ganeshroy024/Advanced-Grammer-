@@ -1,0 +1,33 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Add pastel colors to topic cards in chapter_screen.dart, pastel backgrounds in topic_detail_screen.dart content sections, font size adjustment feature with persistence in app_provider.dart, font size controls in settings_screen.dart and topic_detail_screen.dart, ensure ALL text uses GoogleFonts.tiroBangla() consistently, and update minSdkVersion to 29.",
+  "status": "in_progress",
+  "steps": [
+    "1. In lib/theme/app_colors.dart, add a static list of pastel colors (at least 10-12 soft pastel colors like pastel pink #FFD1DC, pastel blue #AEC6CF, pastel green #B2D8B2, pastel yellow #FFFACD, pastel lavender #E6E6FA, pastel peach #FFDAB9, pastel mint #B5EAD7, pastel lilac #C9B1FF, pastel coral #FFB5A7, pastel sky #BAE1FF, pastel cream #FFF5BA, pastel rose #FFB7C5) for use in topic cards and content backgrounds.",
+    "2. In lib/providers/app_provider.dart, add a _fontSize field (double, default 1.0 representing scale factor, range 0.8 to 1.4), getter, setter method (increaseFontSize, decreaseFontSize, resetFontSize), and persistence via SharedPreferences with key 'fontSizeScale'. Load it in _loadPreferences and save on change.",
+    "3. In lib/screens/chapter_screen.dart, modify the _TopicListItem Card widget to use pastel colors from AppColors. Assign colors based on (index % pastelColors.length) so each topic card gets a different pastel background. The card should have the pastel color as its background/surface color.",
+    "4. In lib/screens/topic_detail_screen.dart, add pastel background colors to the content sections (_buildDefinitionCard, _buildFormulaCard, _buildExplanationSection, _buildExamplesSection, _buildTipsCard, _buildPracticeSection). Each section should use a different pastel color from the palette. Also apply the font size scale factor from AppProvider to all text widgets using a multiplier on fontSize.",
+    "5. In lib/screens/topic_detail_screen.dart, add A- and A+ buttons in the AppBar actions area to decrease/increase font size. These should call appProvider.decreaseFontSize() and appProvider.increaseFontSize().",
+    "6. In lib/screens/settings_screen.dart, add a 'Font Size' section with a slider or +/- buttons allowing font size adjustment (0.8x to 1.4x). Show current scale factor. Also add a reset button.",
+    "7. In lib/theme/app_theme.dart, ensure the TextTheme uses GoogleFonts.tiroBanglaTextTheme for ALL text styles consistently. Check that no text in the app uses default fonts - especially in screens where TextStyle() is used without explicitly specifying GoogleFonts.tiroBangla().",
+    "8. In lib/screens/chapter_screen.dart and home_screen.dart, ensure all Text widgets that have explicit TextStyle() also use GoogleFonts.tiroBangla() or inherit from the theme's textTheme.",
+    "9. In android/app/build.gradle.kts, change minSdk from flutter.minSdkVersion to 29."
+  ],
+  "acceptance_criteria": [
+    "Topic cards in chapter_screen.dart display with soft pastel color backgrounds, each card getting a different color from the palette",
+    "Content sections in topic_detail_screen.dart have different pastel background colors per section",
+    "Font size can be increased and decreased via A-/A+ buttons on the topic detail screen AppBar and also via settings",
+    "Font size preference is persisted in SharedPreferences and restored on app restart",
+    "All text widgets throughout the app use Tiro Bangla font (via theme or explicit GoogleFonts.tiroBangla())",
+    "minSdkVersion in android/app/build.gradle.kts is set to 29",
+    "flutter analyze passes with no issues",
+    "flutter build apk --debug succeeds"
+  ],
+  "verification": [
+    "export PATH=/opt/flutter/bin:$PATH && flutter analyze",
+    "export PATH=/opt/flutter/bin:$PATH && flutter build apk --debug"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

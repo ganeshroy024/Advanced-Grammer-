@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/chapter.dart';
 import '../models/topic.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_colors.dart';
 
 class TopicDetailScreen extends StatefulWidget {
   final Topic topic;
@@ -32,7 +33,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       appBar: AppBar(
         title: Text(
           widget.topic.title,
-          style: const TextStyle(fontSize: 16),
+          style: GoogleFonts.tiroBangla(fontSize: 16),
         ),
         flexibleSpace: Container(
           decoration: BoxDecoration(
@@ -44,6 +45,18 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ),
         ),
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Text('A-', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+            tooltip: 'Decrease font size',
+            onPressed: () => appProvider.decreaseFontSize(),
+          ),
+          IconButton(
+            icon: const Text('A+', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white)),
+            tooltip: 'Increase font size',
+            onPressed: () => appProvider.increaseFontSize(),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => appProvider.toggleBookmark(widget.topic.id),
@@ -138,10 +151,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   Widget _buildDefinitionCard(BuildContext context) {
+    final scale = Provider.of<AppProvider>(context).fontSizeScale;
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
+      color: AppColors.pastelColors[0],
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
@@ -162,7 +177,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 8),
             Text(
               widget.topic.definition,
-              style: const TextStyle(fontSize: 15, height: 1.7),
+              style: GoogleFonts.tiroBangla(fontSize: 15 * scale, height: 1.7),
             ),
           ],
         ),
@@ -171,18 +186,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   Widget _buildFormulaCard(BuildContext context) {
+    final scale = Provider.of<AppProvider>(context).fontSizeScale;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            widget.chapter.gradientColors[0].withValues(alpha: 0.12),
-            widget.chapter.gradientColors[1].withValues(alpha: 0.12),
-          ],
-        ),
+        color: AppColors.pastelColors[1],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: widget.chapter.gradientColors[0].withValues(alpha: 0.3),
@@ -198,7 +207,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           Text(
             widget.topic.formula,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: 16 * scale,
               fontWeight: FontWeight.w500,
               color: widget.chapter.gradientColors[0],
               height: 1.7,
@@ -211,10 +220,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   Widget _buildExplanationSection(BuildContext context) {
+    final scale = Provider.of<AppProvider>(context).fontSizeScale;
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
+      color: AppColors.pastelColors[2],
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -226,7 +237,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 8),
             Text(
               widget.topic.explanation,
-              style: const TextStyle(fontSize: 15, height: 1.7),
+              style: GoogleFonts.tiroBangla(fontSize: 15 * scale, height: 1.7),
             ),
           ],
         ),
@@ -235,10 +246,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   Widget _buildExamplesSection(BuildContext context) {
+    final scale = Provider.of<AppProvider>(context).fontSizeScale;
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
+      color: AppColors.pastelColors[3],
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -267,16 +280,16 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                       children: [
                         Text(
                           example.english,
-                          style: const TextStyle(
-                            fontSize: 14,
+                          style: GoogleFonts.tiroBangla(
+                            fontSize: 14 * scale,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           example.bangla,
-                          style: TextStyle(
-                            fontSize: 13,
+                          style: GoogleFonts.tiroBangla(
+                            fontSize: 13 * scale,
                             fontStyle: FontStyle.italic,
                             color: Theme.of(context)
                                 .colorScheme
@@ -296,11 +309,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   Widget _buildTipsCard(BuildContext context) {
+    final scale = Provider.of<AppProvider>(context).fontSizeScale;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.amber.withValues(alpha: 0.1),
+        color: AppColors.pastelColors[4],
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
       ),
@@ -324,7 +338,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           const SizedBox(height: 12),
           Text(
             widget.topic.tips,
-            style: const TextStyle(fontSize: 14, height: 1.7),
+            style: GoogleFonts.tiroBangla(fontSize: 14 * scale, height: 1.7),
           ),
         ],
       ),
@@ -332,10 +346,12 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
   }
 
   Widget _buildPracticeSection(BuildContext context) {
+    final scale = Provider.of<AppProvider>(context).fontSizeScale;
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
+      color: AppColors.pastelColors[5],
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -387,14 +403,16 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                         children: [
                           Text(
                             '${entry.key + 1}. ',
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w500),
+                            style: GoogleFonts.tiroBangla(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 14 * scale,
+                            ),
                           ),
                           Expanded(
                             child: Text(
                               entry.value,
-                              style: const TextStyle(
-                                fontSize: 14,
+                              style: GoogleFonts.tiroBangla(
+                                fontSize: 14 * scale,
                                 height: 1.5,
                               ),
                             ),

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../models/chapter.dart';
 import '../models/topic.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_colors.dart';
 import 'topic_detail_screen.dart';
 
 class ChapterScreen extends StatelessWidget {
@@ -165,6 +166,7 @@ class _TopicListItem extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      color: AppColors.pastelColors[index % AppColors.pastelColors.length],
       child: ListTile(
         contentPadding: const EdgeInsets.all(12),
         leading: Container(
@@ -191,10 +193,9 @@ class _TopicListItem extends StatelessWidget {
             Expanded(
               child: Text(
                 topic.title,
-                style: TextStyle(
+                style: GoogleFonts.tiroBangla(
                   fontWeight: FontWeight.w600,
-                  decoration:
-                      isCompleted ? TextDecoration.none : TextDecoration.none,
+                  color: Colors.black87,
                 ),
               ),
             ),
@@ -212,9 +213,9 @@ class _TopicListItem extends StatelessWidget {
             preview,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
+            style: GoogleFonts.tiroBangla(
               fontSize: 12,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              color: Colors.black54,
             ),
           ),
         ),

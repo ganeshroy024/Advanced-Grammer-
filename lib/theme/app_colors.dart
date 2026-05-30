@@ -3,6 +3,21 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
+  static const List<Color> pastelColors = [
+    Color(0xFFFFD1DC), // pastel pink
+    Color(0xFFAEC6CF), // pastel blue
+    Color(0xFFB2D8B2), // pastel green
+    Color(0xFFFFFACD), // pastel yellow
+    Color(0xFFE6E6FA), // pastel lavender
+    Color(0xFFFFDAB9), // pastel peach
+    Color(0xFFB5EAD7), // pastel mint
+    Color(0xFFC9B1FF), // pastel lilac
+    Color(0xFFFFB5A7), // pastel coral
+    Color(0xFFBAE1FF), // pastel sky
+    Color(0xFFFFF5BA), // pastel cream
+    Color(0xFFFFB7C5), // pastel rose
+  ];
+
   static const List<List<Color>> chapterGradients = [
     // Chapter 1: Parts of Speech - Blue
     [Color(0xFF1565C0), Color(0xFF42A5F5)],

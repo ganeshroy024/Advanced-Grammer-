@@ -142,7 +142,7 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(width: 12),
                     Text(
                       '${(progress * 100).toInt()}%',
-                      style: TextStyle(
+                      style: GoogleFonts.tiroBangla(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                         color: Theme.of(context)
@@ -155,7 +155,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   '$completedCount / $totalTopics topics completed',
-                  style: TextStyle(
+                  style: GoogleFonts.tiroBangla(
                     fontSize: 12,
                     color: Theme.of(context)
                         .colorScheme
