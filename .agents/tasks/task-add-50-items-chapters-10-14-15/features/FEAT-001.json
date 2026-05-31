@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Add 50 more phrases/idioms to Chapter 10 (phrase_and_idioms.dart). Add new Topic entries with additional phrases, idioms, and proverbs. Each new item should include English phrase/idiom, Bangla meaning, and example sentence.",
+  "status": "in_progress",
+  "steps": [
+    "Open lib/data/chapters/phrase_and_idioms.dart and study existing 3 topics (ch10_phrases, ch10_idioms, ch10_proverbs)",
+    "Add new Topic entries to the phraseAndIdiomsTopics list. Create 3-4 new topics covering different categories: e.g., 'Phrasal Verbs - Set 2', 'Body-related Idioms', 'Animal Idioms', 'Business/Work Idioms', 'More Proverbs'",
+    "Each new topic should contain 12-15 items in the explanation section (to reach 50+ new items total across all new topics)",
+    "Each topic must have: id (ch10_xxx format), title (Bangla), definition, formula, explanation with numbered items, examples (List<ExampleItem>), tips, practiceQuestions",
+    "Ensure all content is grammatically correct English with accurate Bangla translations",
+    "Verify the Dart syntax is correct - proper string escaping, const constructors, closing brackets"
+  ],
+  "acceptance_criteria": [
+    "At least 50 new phrases/idioms/proverbs added across new topics",
+    "Each new item has English phrase, Bangla meaning, and example sentence",
+    "File compiles without Dart syntax errors (proper string escaping, brackets, commas)",
+    "New topics follow the exact same Topic model pattern as existing ones",
+    "All Bangla translations are meaningful and accurate"
+  ],
+  "verification": [
+    "Run: dart analyze lib/data/chapters/phrase_and_idioms.dart (if dart available) or verify syntax manually",
+    "Check that the file has proper Dart list syntax with all brackets and commas correct"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
