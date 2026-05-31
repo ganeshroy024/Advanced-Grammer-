@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-003",
+  "type": "fix",
+  "description": "Address code review issues: remove committed APK binary from git tracking, add *.apk to .gitignore, add setFontSize(double) method to AppProvider, and fix slider in settings_screen.dart to use direct value setting.",
+  "status": "completed",
+  "steps": [
+    "1. Remove app-release.apk from git tracking with git rm",
+    "2. Add *.apk to .gitignore",
+    "3. Add setFontSize(double value) method to AppProvider that clamps between 0.8 and 1.4 and persists via SharedPreferences",
+    "4. Update settings_screen.dart slider onChanged to call appProvider.setFontSize(value) directly instead of increase/decrease logic"
+  ],
+  "acceptance_criteria": [
+    "app-release.apk is removed from git tracking",
+    "*.apk is in .gitignore so APKs won't be committed again",
+    "AppProvider has a setFontSize(double) method that clamps and persists",
+    "Settings slider onChanged calls setFontSize directly for smooth behavior",
+    "flutter analyze passes with no issues"
+  ],
+  "verification": [
+    "export PATH=/opt/flutter/bin:$PATH && flutter analyze"
+  ],
+  "blocked_reason": null,
+  "findings": "flutter analyze passed with no issues. APK removed from git tracking. setFontSize method added and slider updated to use it directly."
+}

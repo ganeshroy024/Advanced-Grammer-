@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "feat",
   "description": "Add pastel colors to topic cards in chapter_screen.dart, pastel backgrounds in topic_detail_screen.dart content sections, font size adjustment feature with persistence in app_provider.dart, font size controls in settings_screen.dart and topic_detail_screen.dart, ensure ALL text uses GoogleFonts.tiroBangla() consistently, and update minSdkVersion to 29.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "1. In lib/theme/app_colors.dart, add a static list of pastel colors (at least 10-12 soft pastel colors like pastel pink #FFD1DC, pastel blue #AEC6CF, pastel green #B2D8B2, pastel yellow #FFFACD, pastel lavender #E6E6FA, pastel peach #FFDAB9, pastel mint #B5EAD7, pastel lilac #C9B1FF, pastel coral #FFB5A7, pastel sky #BAE1FF, pastel cream #FFF5BA, pastel rose #FFB7C5) for use in topic cards and content backgrounds.",
     "2. In lib/providers/app_provider.dart, add a _fontSize field (double, default 1.0 representing scale factor, range 0.8 to 1.4), getter, setter method (increaseFontSize, decreaseFontSize, resetFontSize), and persistence via SharedPreferences with key 'fontSizeScale'. Load it in _loadPreferences and save on change.",
@@ -29,5 +29,5 @@
     "export PATH=/opt/flutter/bin:$PATH && flutter build apk --debug"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "flutter analyze passed with no issues. flutter build apk --debug succeeded. ANDROID_HOME must be set to /opt/android-sdk for the build to work. Running as root shows warnings but does not block the build. The shared_preferences_android plugin shows a KGP deprecation warning but still compiles fine."
 }

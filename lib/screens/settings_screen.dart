@@ -78,12 +78,7 @@ class SettingsScreen extends StatelessWidget {
                           divisions: 6,
                           label: '${appProvider.fontSizeScale.toStringAsFixed(1)}x',
                           onChanged: (value) {
-                            // Use increase/decrease to snap to nearest 0.1
-                            if (value > appProvider.fontSizeScale) {
-                              appProvider.increaseFontSize();
-                            } else if (value < appProvider.fontSizeScale) {
-                              appProvider.decreaseFontSize();
-                            }
+                            appProvider.setFontSize(value);
                           },
                         ),
                       ),

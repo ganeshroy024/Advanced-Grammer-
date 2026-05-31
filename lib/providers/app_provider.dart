@@ -139,6 +139,15 @@ class AppProvider extends ChangeNotifier {
   bool isBookmarked(String topicId) => _bookmarkedTopicIds.contains(topicId);
   bool isCompleted(String topicId) => _completedTopicIds.contains(topicId);
 
+  Future<void> setFontSize(double value) async {
+    final clamped = value.clamp(0.8, 1.4);
+    if (_fontSizeScale != clamped) {
+      _fontSizeScale = clamped;
+      notifyListeners();
+      await _saveDouble(_fontSizeScaleKey, _fontSizeScale);
+    }
+  }
+
   Future<void> increaseFontSize() async {
     if (_fontSizeScale < 1.4) {
       _fontSizeScale = (_fontSizeScale + 0.1).clamp(0.8, 1.4);
