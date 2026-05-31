@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Significantly expand content in Chapter 1 (Parts of Speech), Chapter 3 (Sentence), and Chapter 6 (Article) with additional detailed information, more rules, more examples, and more thorough explanations.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "1. In lib/data/chapters/parts_of_speech.dart, expand each existing topic (Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection) with: more detailed explanations (at least 50% more content in the explanation field), additional examples (add 2-3 more ExampleItem per topic), expanded tips section, and more practice questions (add 2-3 more per topic). Also consider adding more subtypes and edge cases to the formula fields.",
     "2. In lib/data/chapters/sentence.dart, expand each existing topic (Assertive, Interrogative, Imperative, Exclamatory, Optative) with: more detailed explanations covering transformation rules between sentence types, more examples (add 3-4 more ExampleItem per topic), expanded conversion formulas, additional practice questions focusing on transformation between types. Also add a new Topic for 'Simple, Compound and Complex Sentence' covering clause structure, independent/dependent clauses, and conversion between these types.",
