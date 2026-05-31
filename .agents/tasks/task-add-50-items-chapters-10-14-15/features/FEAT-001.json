@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "feat",
   "description": "Add 50 more phrases/idioms to Chapter 10 (phrase_and_idioms.dart). Add new Topic entries with additional phrases, idioms, and proverbs. Each new item should include English phrase/idiom, Bangla meaning, and example sentence.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Open lib/data/chapters/phrase_and_idioms.dart and study existing 3 topics (ch10_phrases, ch10_idioms, ch10_proverbs)",
     "Add new Topic entries to the phraseAndIdiomsTopics list. Create 3-4 new topics covering different categories: e.g., 'Phrasal Verbs - Set 2', 'Body-related Idioms', 'Animal Idioms', 'Business/Work Idioms', 'More Proverbs'",
@@ -23,5 +23,5 @@
     "Check that the file has proper Dart list syntax with all brackets and commas correct"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Added 4 new topics (ch10_phrasal_verbs_2, ch10_body_idioms, ch10_animal_idioms, ch10_everyday_idioms) with 52 total new items. All brackets balanced. Flutter SDK not available for dart analyze but manual syntax validation passed. No duplicate phrases/idioms from existing 3 topics."
 }
