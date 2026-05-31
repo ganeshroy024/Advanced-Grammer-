@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../data/grammar_data.dart';
 import '../providers/app_provider.dart';
@@ -21,9 +20,10 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
+        title: const Text(
           '\u0987\u0982\u09b0\u09c7\u099c\u09bf \u09ac\u09cd\u09af\u09be\u0995\u09b0\u09a3',
-          style: GoogleFonts.tiroBangla(
+          style: TextStyle(
+            fontFamily: 'TiroBangla',
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
@@ -113,7 +113,8 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Text(
                   '\u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u0985\u0997\u09cd\u09b0\u0997\u09a4\u09bf',
-                  style: GoogleFonts.tiroBangla(
+                  style: TextStyle(
+                    fontFamily: 'TiroBangla',
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color:
@@ -142,7 +143,8 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(width: 12),
                     Text(
                       '${(progress * 100).toInt()}%',
-                      style: GoogleFonts.tiroBangla(
+                      style: TextStyle(
+                        fontFamily: 'TiroBangla',
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                         color: Theme.of(context)
@@ -155,7 +157,8 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   '$completedCount / $totalTopics topics completed',
-                  style: GoogleFonts.tiroBangla(
+                  style: TextStyle(
+                    fontFamily: 'TiroBangla',
                     fontSize: 12,
                     color: Theme.of(context)
                         .colorScheme

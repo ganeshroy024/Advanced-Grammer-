@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 
@@ -52,7 +51,8 @@ class SettingsScreen extends StatelessWidget {
                     children: [
                       Text(
                         'Scale: ${appProvider.fontSizeScale.toStringAsFixed(1)}x',
-                        style: GoogleFonts.tiroBangla(
+                        style: const TextStyle(
+                          fontFamily: 'TiroBangla',
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
                         ),
@@ -172,9 +172,10 @@ class SettingsScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             '\u0987\u0982\u09b0\u09c7\u099c\u09bf \u09ac\u09cd\u09af\u09be\u0995\u09b0\u09a3',
-                            style: GoogleFonts.tiroBangla(
+                            style: TextStyle(
+                              fontFamily: 'TiroBangla',
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),

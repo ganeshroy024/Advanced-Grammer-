@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../models/chapter.dart';
 import '../models/topic.dart';
@@ -61,7 +60,8 @@ class ChapterScreen extends StatelessWidget {
                           const SizedBox(height: 8),
                           Text(
                             chapter.title,
-                            style: GoogleFonts.tiroBangla(
+                            style: const TextStyle(
+                              fontFamily: 'TiroBangla',
                               color: Colors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
@@ -193,7 +193,8 @@ class _TopicListItem extends StatelessWidget {
             Expanded(
               child: Text(
                 topic.title,
-                style: GoogleFonts.tiroBangla(
+                style: const TextStyle(
+                  fontFamily: 'TiroBangla',
                   fontWeight: FontWeight.w600,
                   color: Colors.black87,
                 ),
@@ -213,7 +214,8 @@ class _TopicListItem extends StatelessWidget {
             preview,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.tiroBangla(
+            style: const TextStyle(
+              fontFamily: 'TiroBangla',
               fontSize: 12,
               color: Colors.black54,
             ),

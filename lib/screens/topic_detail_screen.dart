@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../models/chapter.dart';
 import '../models/topic.dart';
@@ -33,7 +32,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
       appBar: AppBar(
         title: Text(
           widget.topic.title,
-          style: GoogleFonts.tiroBangla(fontSize: 16),
+          style: const TextStyle(fontFamily: 'TiroBangla', fontSize: 16),
         ),
         flexibleSpace: Container(
           decoration: BoxDecoration(
@@ -128,7 +127,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
         children: [
           Text(
             title,
-            style: GoogleFonts.tiroBangla(
+            style: TextStyle(
+              fontFamily: 'TiroBangla',
               fontSize: 17,
               fontWeight: FontWeight.bold,
               color: widget.chapter.gradientColors[0],
@@ -177,7 +177,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 8),
             Text(
               widget.topic.definition,
-              style: GoogleFonts.tiroBangla(fontSize: 15 * scale, height: 1.7),
+              style: TextStyle(fontFamily: 'TiroBangla', fontSize: 15 * scale, height: 1.7),
             ),
           ],
         ),
@@ -237,7 +237,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 8),
             Text(
               widget.topic.explanation,
-              style: GoogleFonts.tiroBangla(fontSize: 15 * scale, height: 1.7),
+              style: TextStyle(fontFamily: 'TiroBangla', fontSize: 15 * scale, height: 1.7),
             ),
           ],
         ),
@@ -280,7 +280,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                       children: [
                         Text(
                           example.english,
-                          style: GoogleFonts.tiroBangla(
+                          style: TextStyle(
+                            fontFamily: 'TiroBangla',
                             fontSize: 14 * scale,
                             fontWeight: FontWeight.w600,
                           ),
@@ -288,7 +289,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                         const SizedBox(height: 4),
                         Text(
                           example.bangla,
-                          style: GoogleFonts.tiroBangla(
+                          style: TextStyle(
+                            fontFamily: 'TiroBangla',
                             fontSize: 13 * scale,
                             fontStyle: FontStyle.italic,
                             color: Theme.of(context)
@@ -327,7 +329,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               const SizedBox(width: 8),
               Text(
                 '\u0995\u09cc\u09b6\u09b2 (Tips)',
-                style: GoogleFonts.tiroBangla(
+                style: TextStyle(
+                  fontFamily: 'TiroBangla',
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                   color: Colors.amber.shade800,
@@ -338,7 +341,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           const SizedBox(height: 12),
           Text(
             widget.topic.tips,
-            style: GoogleFonts.tiroBangla(fontSize: 14 * scale, height: 1.7),
+            style: TextStyle(fontFamily: 'TiroBangla', fontSize: 14 * scale, height: 1.7),
           ),
         ],
       ),
@@ -374,7 +377,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                   Expanded(
                     child: Text(
                       '\u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 (Practice)',
-                      style: GoogleFonts.tiroBangla(
+                      style: TextStyle(
+                        fontFamily: 'TiroBangla',
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         color: widget.chapter.gradientColors[0],
@@ -403,7 +407,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                         children: [
                           Text(
                             '${entry.key + 1}. ',
-                            style: GoogleFonts.tiroBangla(
+                            style: TextStyle(
+                              fontFamily: 'TiroBangla',
                               fontWeight: FontWeight.w500,
                               fontSize: 14 * scale,
                             ),
@@ -411,7 +416,8 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                           Expanded(
                             child: Text(
                               entry.value,
-                              style: GoogleFonts.tiroBangla(
+                              style: TextStyle(
+                                fontFamily: 'TiroBangla',
                                 fontSize: 14 * scale,
                                 height: 1.5,
                               ),

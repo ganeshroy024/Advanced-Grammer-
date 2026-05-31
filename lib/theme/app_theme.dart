@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   AppTheme._();
 
   static const _seedColor = Color(0xFF6A1B9A);
+  static const _fontFamily = 'TiroBangla';
 
   static ThemeData get lightTheme {
     final colorScheme = ColorScheme.fromSeed(
@@ -15,6 +15,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      fontFamily: _fontFamily,
       textTheme: _buildTextTheme(Brightness.light),
       appBarTheme: AppBarTheme(
         centerTitle: true,
@@ -44,6 +45,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      fontFamily: _fontFamily,
       textTheme: _buildTextTheme(Brightness.dark),
       appBarTheme: AppBarTheme(
         centerTitle: true,
@@ -69,31 +71,38 @@ class AppTheme {
         ? ThemeData.light().textTheme
         : ThemeData.dark().textTheme;
 
-    return GoogleFonts.tiroBanglaTextTheme(baseTextTheme).copyWith(
-      headlineLarge: GoogleFonts.tiroBangla(
+    return baseTextTheme.copyWith(
+      headlineLarge: const TextStyle(
+        fontFamily: _fontFamily,
         fontSize: 28,
         fontWeight: FontWeight.bold,
       ),
-      headlineMedium: GoogleFonts.tiroBangla(
+      headlineMedium: const TextStyle(
+        fontFamily: _fontFamily,
         fontSize: 24,
         fontWeight: FontWeight.bold,
       ),
-      headlineSmall: GoogleFonts.tiroBangla(
+      headlineSmall: const TextStyle(
+        fontFamily: _fontFamily,
         fontSize: 20,
         fontWeight: FontWeight.w600,
       ),
-      titleLarge: GoogleFonts.tiroBangla(
+      titleLarge: const TextStyle(
+        fontFamily: _fontFamily,
         fontSize: 18,
         fontWeight: FontWeight.w600,
       ),
-      titleMedium: GoogleFonts.tiroBangla(
+      titleMedium: const TextStyle(
+        fontFamily: _fontFamily,
         fontSize: 16,
         fontWeight: FontWeight.w500,
       ),
-      bodyLarge: GoogleFonts.tiroBangla(
+      bodyLarge: const TextStyle(
+        fontFamily: _fontFamily,
         fontSize: 16,
       ),
-      bodyMedium: GoogleFonts.tiroBangla(
+      bodyMedium: const TextStyle(
+        fontFamily: _fontFamily,
         fontSize: 14,
       ),
     );

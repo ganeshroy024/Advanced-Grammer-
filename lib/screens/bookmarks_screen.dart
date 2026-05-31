@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../data/grammar_data.dart';
 import '../models/chapter.dart';
@@ -42,7 +41,8 @@ class BookmarksScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     '\u098f\u0996\u09a8\u09cb \u0995\u09cb\u09a8\u09cb \u09ac\u09c1\u0995\u09ae\u09be\u09b0\u09cd\u0995 \u09a8\u09c7\u0987',
-                    style: GoogleFonts.tiroBangla(
+                    style: TextStyle(
+                      fontFamily: 'TiroBangla',
                       fontSize: 18,
                       color: Theme.of(context)
                           .colorScheme
