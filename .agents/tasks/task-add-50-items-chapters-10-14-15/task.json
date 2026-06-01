@@ -1,0 +1,14 @@
+{
+  "task_id": "task-add-50-items-chapters-10-14-15",
+  "task_description": "Add 50 more items/data points to each of chapters 10 (Phrase & Idioms), 14 (Subject-Verb Agreement), and 15 (Common Errors) in the Flutter English Grammar app",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "skipped",
+    "tests": "skipped",
+    "test_quality": "skipped",
+    "docker_build": "skipped",
+    "summary": "Flutter/Dart SDK not available in sandbox. Syntax verification done via Python bracket balance check - all 3 files have balanced parentheses, brackets, and braces. All files have correct import statements and list closures. Total: 7 topics in ch10 (4 new), 8 topics in ch14 (4 new), 8 topics in ch15 (4 new). 52+52+52 = 156 new items added across all chapters."
+  }
+}

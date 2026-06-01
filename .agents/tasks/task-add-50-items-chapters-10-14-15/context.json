@@ -1,0 +1,21 @@
+{
+  "project_type": "Flutter English Grammar app explained in Bangla",
+  "language": "Dart",
+  "build_system": "Flutter SDK with pubspec.yaml",
+  "test_framework": "flutter_test (no test files currently exist for data files)",
+  "build_command": "export PATH=\"/opt/flutter/bin:$PATH\" && export ANDROID_HOME=/opt/android-sdk && flutter build apk --release",
+  "test_command": "export PATH=\"/opt/flutter/bin:$PATH\" && flutter analyze",
+  "verification_instructions": "1. Run flutter analyze to check for syntax errors. 2. Run flutter build apk --release to verify the app builds. Note: Flutter SDK is NOT installed in this sandbox, so we rely on Dart syntax validation only.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "export PATH=\"/opt/flutter/bin:$PATH\" && export ANDROID_HOME=/opt/android-sdk && flutter pub get",
+  "environment_constraints": "Flutter SDK is NOT installed in this sandbox. Cannot run flutter analyze or flutter build. Verification will be limited to Dart syntax/AST validation using dart analyze if available, or manual code review for correctness. Network mode is OPEN_INTERNET.",
+  "contribution_requirements": "Content must be in Bangla explaining English grammar. Use the existing Topic model with: id, title, titleEn (not used - only title), definition, formula, explanation, examples (List<ExampleItem> with english + bangla), tips, practiceQuestions.",
+  "key_patterns": "Each chapter data file exports a final List<Topic>. Each Topic has const constructor. ExampleItem has english and bangla fields. Topics are organized thematically within each chapter. Content uses Unicode Bangla text extensively.",
+  "relevant_files": [
+    "lib/data/chapters/phrase_and_idioms.dart",
+    "lib/data/chapters/subject_verb_agreement.dart",
+    "lib/data/chapters/common_errors.dart",
+    "lib/models/topic.dart"
+  ],
+  "directory_structure": "lib/data/chapters/ contains all chapter data files. lib/models/ contains data models. Each chapter file exports a final List<Topic> variable."
+}
