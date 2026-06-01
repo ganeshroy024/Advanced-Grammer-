@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Add 50 more common error corrections to Chapter 15 (common_errors.dart). Add new Topic entries covering additional categories of common English errors with incorrect/correct pairs and Bangla explanations.",
+  "status": "in_progress",
+  "steps": [
+    "Open lib/data/chapters/common_errors.dart and study existing 4 topics (ch15_sv_errors, ch15_tense_voice_errors, ch15_article_prep_errors, ch15_word_usage_errors)",
+    "Add new Topic entries to the commonErrorsTopics list. Create 3-4 new topics covering: e.g., 'Pronoun Errors', 'Sentence Structure Errors', 'Degree/Comparison Errors', 'Conditional & Modal Errors', 'Punctuation & Spelling Errors'",
+    "Each new topic should contain 12-15 error corrections in the explanation section (to reach 50+ new items total)",
+    "Each error correction must show: Wrong sentence, Right sentence, and Bangla explanation of why it is wrong",
+    "Each topic must have: id (ch15_xxx format), title (Bangla), definition, formula, explanation with numbered Wrong/Right pairs, examples (List<ExampleItem>), tips, practiceQuestions",
+    "Verify the Dart syntax is correct - proper string escaping, const constructors, closing brackets"
+  ],
+  "acceptance_criteria": [
+    "At least 50 new error corrections added across new topics",
+    "Each error has Wrong sentence, Right sentence, and Bangla explanation",
+    "File compiles without Dart syntax errors",
+    "New topics follow the exact same Topic model pattern as existing ones",
+    "Errors cover genuinely new patterns not already in existing topics"
+  ],
+  "verification": [
+    "Run: dart analyze lib/data/chapters/common_errors.dart (if dart available) or verify syntax manually",
+    "Check that the file has proper Dart list syntax with all brackets and commas correct"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
