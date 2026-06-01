@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Add 50 more common error corrections to Chapter 15 (common_errors.dart). Add new Topic entries covering additional categories of common English errors with incorrect/correct pairs and Bangla explanations.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Open lib/data/chapters/common_errors.dart and study existing 4 topics (ch15_sv_errors, ch15_tense_voice_errors, ch15_article_prep_errors, ch15_word_usage_errors)",
     "Add new Topic entries to the commonErrorsTopics list. Create 3-4 new topics covering: e.g., 'Pronoun Errors', 'Sentence Structure Errors', 'Degree/Comparison Errors', 'Conditional & Modal Errors', 'Punctuation & Spelling Errors'",
@@ -23,5 +23,5 @@
     "Check that the file has proper Dart list syntax with all brackets and commas correct"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Added 52 new error corrections across 4 new topics: ch15_pronoun_errors (13 errors), ch15_sentence_structure_errors (13 errors), ch15_comparison_errors (12 errors), ch15_conditional_modal_errors (14 errors). Dart/Flutter SDK not available in sandbox so syntax was validated via Python bracket matching and escape checking. All brackets match, all apostrophes properly escaped."
 }
