@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Expand Chapters 1-3 (Parts of Speech, Tense, Sentence) with additional content. Add more examples, rules, sub-topics, practice questions, and tips to each chapter's existing topics.",
+  "status": "in_progress",
+  "steps": [
+    "Read current lib/data/chapters/parts_of_speech.dart (206 lines, 7 topics: Noun, Pronoun, Verb, Adjective, Adverb, Preposition overview, Conjunction, Interjection)",
+    "Add 1-2 new Topic entries to parts_of_speech.dart: (a) Article (a/an/the) usage as a parts of speech overview topic if not already covered in detail, (b) Determiners overview. Each topic should follow the existing pattern with definition, formula, explanation, examples, tips, and practiceQuestions",
+    "Read current lib/data/chapters/tense.dart (232 lines, 12 topics covering all 12 tenses)",
+    "Add a new comprehensive Topic to tense.dart: 'Tense Summary and Comparison' (ch2_tense_summary) that provides a comparison table of all 12 tenses in one place with key signal words, formulas, and example for each",
+    "Add another Topic to tense.dart: 'Common Tense Mistakes' (ch2_common_mistakes) covering frequently confused tense pairs (Present Perfect vs Past Simple, Past Simple vs Past Continuous, etc.)",
+    "Read current lib/data/chapters/sentence.dart (156 lines, has Assertive, Interrogative, Imperative topics)",
+    "Add 1-2 new Topic entries to sentence.dart: (a) 'Optative Sentence' (ch3_optative) for wish/prayer sentences, (b) 'Sentence Structure (Subject-Verb-Object)' (ch3_structure) explaining basic sentence components",
+    "Ensure all new IDs are unique and follow the chN_descriptive pattern",
+    "All content in Bangla with English grammar examples"
+  ],
+  "acceptance_criteria": [
+    "parts_of_speech.dart has at least 2 new Topic entries added",
+    "tense.dart has at least 2 new Topic entries (summary + common mistakes)",
+    "sentence.dart has at least 1-2 new Topic entries added",
+    "All new topics follow the existing Topic model pattern with all required fields",
+    "Valid Dart syntax throughout"
+  ],
+  "verification": [
+    "Verify file syntax is correct (balanced brackets, proper const constructors)",
+    "Check that new topic IDs don't conflict with existing ones",
+    "Confirm all required fields are present in each new Topic"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
