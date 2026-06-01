@@ -211,7 +211,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
               fontWeight: FontWeight.w500,
               color: widget.chapter.gradientColors[0],
               height: 1.7,
-              fontFamily: 'monospace',
+              fontFamily: 'TiroBangla',
             ),
           ),
         ],
