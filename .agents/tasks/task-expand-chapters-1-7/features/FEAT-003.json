@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Expand Chapters 4-6 (Voice, Narration, Transformation) with additional content. Add more examples, sub-topics, and practice questions.",
+  "status": "in_progress",
+  "steps": [
+    "Read current lib/data/chapters/voice.dart (115 lines, has intro, present, past, future topics)",
+    "Add 1-2 new Topic entries to voice.dart: (a) 'Special Voice Changes' (ch4_voice_special) covering Modal verb voice, Imperative voice, and sentences with two objects (double object passive), (b) 'Voice Change Practice' (ch4_voice_practice) with mixed tense exercises and answer patterns",
+    "Read current lib/data/chapters/narration.dart (97 lines, has intro, assertive, interrogative, imperative, exclamatory topics)",
+    "Add 1 new Topic to narration.dart: 'Mixed Narration ও Special Cases' (ch5_narration_mixed) covering multiple sentences in one direct speech, mixed sentence types, special cases like 'Let us', 'What if', and wish sentences",
+    "Read current lib/data/chapters/transformation.dart (97 lines, has affirmative-negative, assertive-interrogative, exclamatory-assertive, degree change, simple-complex-compound)",
+    "Add 1 new Topic to transformation.dart: 'Imperative-Optative-Exclamatory Mixed Transformation' (ch13_mixed_transformation) covering cross-transformations between different sentence types with comprehensive examples",
+    "Ensure all new content follows existing patterns exactly",
+    "All content in Bangla explaining English grammar"
+  ],
+  "acceptance_criteria": [
+    "voice.dart has at least 1-2 new Topic entries",
+    "narration.dart has at least 1 new Topic entry",
+    "transformation.dart has at least 1 new Topic entry",
+    "All new topics are comprehensive with definition, formula, explanation, examples, tips, practiceQuestions",
+    "Valid Dart syntax throughout all files"
+  ],
+  "verification": [
+    "Verify file syntax is correct (balanced brackets, proper const constructors)",
+    "Check that new topic IDs don't conflict with existing ones",
+    "Confirm all required fields present in each new Topic"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
