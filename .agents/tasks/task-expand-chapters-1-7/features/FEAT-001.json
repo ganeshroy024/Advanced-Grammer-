@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Expand Chapter 7 (Preposition) to add 100 Appropriate Preposition items organized in A-Z groups. This is the main focus of the task. The existing preposition.dart has 5 topics (Time, Place, Direction, Appropriate Prep, Fixed Expressions). We need to massively expand the Appropriate Prepositions section by adding multiple new Topic entries containing 100+ word+preposition combinations with Bangla meanings and example sentences.",
+  "status": "in_progress",
+  "steps": [
+    "Read the current lib/data/chapters/preposition.dart to understand the existing structure (5 topics with ~99 lines total)",
+    "Replace the entire preposition.dart file with an expanded version that keeps the existing 5 topics (Time, Place, Direction, Appropriate Prep, Fixed Expressions) AND adds new Topic entries for Appropriate Prepositions A-Z groups",
+    "Add Topic entries for Appropriate Prepositions organized alphabetically: A-B group (25+ items like afraid of, agree with, angry with, anxious about, arrive at, ashamed of, aware of, believe in, belong to, blame for, boast of, borrow from, busy with, etc.)",
+    "Add Topic entries for C-D group (25+ items like capable of, care for, complain about, consist of, congratulate on, depend on, die of, differ from, dream of, dressed in, etc.)",
+    "Add Topic entries for E-I group (25+ items like eager for, engaged in, envious of, faithful to, famous for, fond of, grateful to, guilty of, hopeful of, interested in, jealous of, etc.)",
+    "Add Topic entries for J-P group (25+ items like keen on, kind to, laugh at, listen to, look at/for/after, married to, object to, oppose to, participate in, pleased with, popular with, proud of, etc.)",
+    "Add Topic entries for Q-Z group (25+ items like ready for, rely on, responsible for, satisfied with, similar to, succeed in, suffer from, sure of, tired of, wait for, warn against, worry about, etc.)",
+    "Each item must include: the word + correct preposition, Bangla meaning, at least one example sentence with Bangla translation",
+    "Ensure all Topic IDs are unique (ch7_appropriate_a_b, ch7_appropriate_c_d, ch7_appropriate_e_i, ch7_appropriate_j_p, ch7_appropriate_q_z)",
+    "Verify proper Dart syntax: const constructors, single-quoted strings, escaped apostrophes, proper list syntax"
+  ],
+  "acceptance_criteria": [
+    "preposition.dart contains at least 10 Topic entries (5 original + 5 new alphabetical groups)",
+    "At least 100 distinct preposition usage items are present across all Appropriate Preposition topics",
+    "Each preposition item has: word+preposition, Bangla meaning, example sentence (English + Bangla)",
+    "All content is in Bangla explaining English grammar usage",
+    "Valid Dart syntax with proper const constructors and string escaping"
+  ],
+  "verification": [
+    "Run: dart analyze lib/data/chapters/preposition.dart (if dart available) or verify syntax manually",
+    "Count total ExampleItem entries in preposition topics to confirm >= 100 items",
+    "Check that file compiles by verifying balanced braces, proper const usage, and correct model usage"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
